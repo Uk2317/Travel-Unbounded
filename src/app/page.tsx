@@ -25,7 +25,7 @@ export default function HomePage() {
             </h1>
             <p className="text-lg md:text-xl text-emerald-100 mb-8 leading-relaxed max-w-2xl">
               From spotting the Big Five at dawn in the Masai Mara to cruising
-              Ha Long Bay at sunset — we go where real stories are written, and
+              Ha Long Bay at sunset we go where real stories are written, and
               we bring you along.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
