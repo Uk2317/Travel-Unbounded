@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Destination } from "@/data/destinations";
+import { ArrowRightIcon } from "./icons";
 
 interface DestinationCardProps {
   destination: Destination;
@@ -14,13 +15,13 @@ export default function DestinationCard({ destination }: DestinationCardProps) {
   }).format(destination.price);
 
   return (
-    <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
-      <div className="relative h-56 w-full">
+    <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl active:shadow-lg transition-all duration-200 flex flex-col group [-webkit-tap-highlight-color:transparent]">
+      <div className="relative h-56 w-full overflow-hidden">
         <Image
           src={destination.image}
           alt={destination.name}
           fill
-          className="object-cover"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full">
@@ -47,9 +48,10 @@ export default function DestinationCard({ destination }: DestinationCardProps) {
           </div>
           <Link
             href="/contact"
-            className="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700 transition-colors"
+            className="inline-flex items-center gap-1.5 bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700 active:bg-emerald-800 active:scale-95 transition-all duration-150 [-webkit-tap-highlight-color:transparent]"
           >
             Enquire
+            <ArrowRightIcon className="w-4 h-4" />
           </Link>
         </div>
       </div>

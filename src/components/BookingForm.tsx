@@ -414,7 +414,7 @@ export default function BookingForm() {
             type="submit"
             disabled={isSubmitting}
             aria-busy={isSubmitting}
-            className="w-full bg-emerald-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center space-x-2 focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+            className="w-full bg-emerald-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-emerald-700 active:bg-emerald-800 active:scale-[0.98] transition-all duration-150 disabled:opacity-60 disabled:cursor-not-allowed disabled:active:scale-100 flex items-center justify-center space-x-2 focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 [-webkit-tap-highlight-color:transparent]"
           >
             {isSubmitting ? (
               <>

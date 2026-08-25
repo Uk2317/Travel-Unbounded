@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GlobeIcon } from "./icons";
 
 export default function Footer() {
   return (
@@ -7,7 +8,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <div className="flex items-center space-x-2 mb-4">
-              <span className="text-2xl" aria-hidden="true">🌍</span>
+              <GlobeIcon className="w-7 h-7 text-emerald-400" />
               <span className="text-xl font-bold text-white">
                 Travel Unbounded
               </span>
@@ -20,19 +21,19 @@ export default function Footer() {
 
           <nav aria-label="Footer navigation">
             <h3 className="text-white font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               <li>
-                <Link href="/" className="text-sm hover:text-emerald-400 transition-colors">
+                <Link href="/" className="text-sm hover:text-emerald-400 active:text-emerald-300 transition-colors [-webkit-tap-highlight-color:transparent]">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="text-sm hover:text-emerald-400 transition-colors">
+                <Link href="/about" className="text-sm hover:text-emerald-400 active:text-emerald-300 transition-colors [-webkit-tap-highlight-color:transparent]">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-sm hover:text-emerald-400 transition-colors">
+                <Link href="/contact" className="text-sm hover:text-emerald-400 active:text-emerald-300 transition-colors [-webkit-tap-highlight-color:transparent]">
                   Plan Your Trip
                 </Link>
               </li>

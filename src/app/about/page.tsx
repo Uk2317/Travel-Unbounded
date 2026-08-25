@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ShieldCheckIcon, CompassIcon, RouteIcon, HeadphonesIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -36,25 +37,25 @@ const offices = [
 
 const whyChooseUs = [
   {
-    icon: "✅",
+    icon: <ShieldCheckIcon className="w-8 h-8" />,
     title: "Personally-Vetted Experiences",
     description:
       "Every destination, resort, and activity we recommend has been personally experienced by our team. No catalogue — just real stories.",
   },
   {
-    icon: "🗺️",
+    icon: <CompassIcon className="w-8 h-8" />,
     title: "Local Expert Guides",
     description:
       "Our on-ground guides bring deep cultural knowledge and insider access that transforms ordinary trips into extraordinary ones.",
   },
   {
-    icon: "🎯",
+    icon: <RouteIcon className="w-8 h-8" />,
     title: "Custom Itineraries",
     description:
       "No cookie-cutter packages. We build each journey around your interests, pace, and travel style — from luxury to adventure.",
   },
   {
-    icon: "📞",
+    icon: <HeadphonesIcon className="w-8 h-8" />,
     title: "24×7 On-Trip Support",
     description:
       "Travel worry-free. Our support team is available round the clock across time zones — before, during, and after your trip.",
@@ -64,7 +65,6 @@ const whyChooseUs = [
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
       <section className="bg-gradient-to-br from-emerald-900 to-teal-800 text-white py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">About Travel Unbounded</h1>
@@ -74,7 +74,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Company Story */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-gray-900 mb-6">Our Story</h2>
@@ -99,7 +98,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Why Choose Us */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -114,9 +112,11 @@ export default function AboutPage() {
             {whyChooseUs.map((item) => (
               <div
                 key={item.title}
-                className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md active:shadow-sm active:scale-[0.99] transition-all duration-200 [-webkit-tap-highlight-color:transparent]"
               >
-                <div className="text-4xl mb-4">{item.icon}</div>
+                <div className="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 mb-4">
+                  {item.icon}
+                </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">
                   {item.title}
                 </h3>
@@ -129,7 +129,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Offices */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -144,7 +143,7 @@ export default function AboutPage() {
             {offices.map((office) => (
               <div
                 key={office.city}
-                className="border border-gray-200 rounded-xl p-6 hover:border-emerald-300 transition-colors"
+                className="border border-gray-200 rounded-xl p-6 hover:border-emerald-300 active:border-emerald-400 active:scale-[0.99] transition-all duration-200 [-webkit-tap-highlight-color:transparent]"
               >
                 <div className="text-4xl mb-3">{office.flag}</div>
                 <h3 className="text-xl font-bold text-gray-900">
@@ -160,7 +159,7 @@ export default function AboutPage() {
                   <br />
                   {"postal" in office && (
                     <>
-                      {office.postal}
+                      {(office as typeof office & { postal: string }).postal}
                       <br />
                     </>
                   )}
