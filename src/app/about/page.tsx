@@ -1,5 +1,17 @@
+/**
+ * About Page (app/about/page.tsx)
+ *
+ * Company information page containing:
+ * 1. Hero banner with tagline
+ * 2. Company story section (assignment-provided content)
+ * 3. "Why Choose Us" — 4 value propositions in a 2-col grid
+ * 4. Office locations — Bengaluru HQ, Kochi, Nairobi with addresses
+ *
+ * Server component with page-specific SEO metadata.
+ */
 import type { Metadata } from "next";
 
+/** Page-level SEO metadata. */
 export const metadata: Metadata = {
   title: "About Us",
   description:

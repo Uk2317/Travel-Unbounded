@@ -1,7 +1,22 @@
+/**
+ * BookingForm.tsx
+ *
+ * Travel enquiry form — the most critical component in the application.
+ *
+ * Responsibilities:
+ * - Collect traveller details (name, phone, email, dates, preferences)
+ * - Client-side validation with real-time inline error messages
+ * - POST to /api/enquiry with loading spinner and double-submit prevention
+ * - Display success or error banners (never uses alert())
+ * - Full ARIA support: aria-required, aria-invalid, aria-describedby, role="alert"
+ *
+ * Flow: User fills form → validateForm() → fetch("/api/enquiry") → show result
+ */
 "use client";
 
 import { useState, FormEvent, useCallback } from "react";
 
+/** Shape of the form's local state — all values stored as strings until submission. */
 interface FormData {
   fullName: string;
   countryCode: string;

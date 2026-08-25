@@ -1,3 +1,9 @@
+/**
+ * loading.tsx — Global Loading State
+ *
+ * Shown by Next.js during route transitions (App Router).
+ * Displays a centered spinner while the next page loads.
+ */
 export default function Loading() {
   return (
     <div className="min-h-[60vh] flex items-center justify-center">

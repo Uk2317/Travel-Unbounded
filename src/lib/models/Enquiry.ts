@@ -1,3 +1,12 @@
+/**
+ * Enquiry.ts
+ *
+ * Mongoose model for travel enquiry submissions.
+ *
+ * Schema mirrors the BookingForm fields plus an auto-generated createdAt
+ * timestamp. The model is cached on mongoose.models to prevent re-compilation
+ * during Next.js hot-reloads in development.
+ */
 import mongoose, { Schema, Document, Model } from "mongoose";
 
 export interface IEnquiry extends Document {
