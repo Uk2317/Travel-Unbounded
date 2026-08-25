@@ -15,7 +15,7 @@ export default function DestinationSection({
   subtitle,
   destinations,
 }: DestinationSectionProps) {
-  const { ref, isVisible } = useScrollReveal(0.1);
+  const { ref, isVisible } = useScrollReveal(0.05);
 
   return (
     <section className="py-16" ref={ref}>
@@ -30,7 +30,15 @@ export default function DestinationSection({
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {destinations.map((destination, i) => (
-            <div key={destination.id} className={isVisible ? "reveal-visible" : "reveal-hidden"} style={{ transitionDelay: `${i * 100}ms` }}>
+            <div
+              key={destination.id}
+              className={`transition-all duration-500 ease-out ${
+                isVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-8"
+              }`}
+              style={{ transitionDelay: `${i * 100}ms` }}
+            >
               <DestinationCard destination={destination} index={i} />
             </div>
           ))}

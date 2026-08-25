@@ -11,7 +11,7 @@ interface DestinationCardProps {
   index?: number;
 }
 
-export default function DestinationCard({ destination, index = 0 }: DestinationCardProps) {
+export default function DestinationCard({ destination }: DestinationCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
 
   const formattedPrice = new Intl.NumberFormat("en-IN", {
@@ -21,11 +21,8 @@ export default function DestinationCard({ destination, index = 0 }: DestinationC
   }).format(destination.price);
 
   return (
-    <div
-      className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl active:shadow-lg transition-all duration-300 flex flex-col group [-webkit-tap-highlight-color:transparent] hover:-translate-y-1 active:translate-y-0 reveal-hidden"
-      style={{ transitionDelay: `${index * 80}ms` }}
-    >
-      <div className="relative h-56 w-full overflow-hidden">
+    <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl active:shadow-lg transition-all duration-300 flex flex-col group [-webkit-tap-highlight-color:transparent] hover:-translate-y-1 active:translate-y-0">
+      <div className="relative h-56 w-full overflow-hidden bg-gray-100">
         {!imageLoaded && (
           <div className="absolute inset-0 skeleton" />
         )}
