@@ -289,18 +289,18 @@ export default function BookingForm() {
             <label htmlFor="contactNumber" className="block text-sm font-medium text-gray-700 mb-1">
               Contact Number <span className="text-red-500" aria-hidden="true">*</span>
             </label>
-            <div className="flex">
+            <div className="flex gap-0 w-full">
               <label htmlFor="countryCode" className="sr-only">Country code</label>
               <select
                 id="countryCode"
                 name="countryCode"
                 value={formData.countryCode}
                 onChange={handleChange}
-                className="px-3 py-2.5 border border-r-0 border-gray-300 rounded-l-lg bg-gray-50 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
+                className="w-24 flex-shrink-0 px-2 py-2.5 border border-r-0 border-gray-300 rounded-l-lg bg-gray-50 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
               >
                 {countryCodes.map((cc) => (
                   <option key={cc.code} value={cc.code}>
-                    {cc.code} ({cc.country})
+                    {cc.code}
                   </option>
                 ))}
               </select>
@@ -314,7 +314,7 @@ export default function BookingForm() {
                 aria-required="true"
                 aria-invalid={!!errors.contactNumber}
                 aria-describedby={errors.contactNumber ? "contactNumber-error" : undefined}
-                className={`flex-1 px-4 py-2.5 border rounded-r-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors ${
+                className={`min-w-0 flex-1 px-4 py-2.5 border rounded-r-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors ${
                   errors.contactNumber ? "border-red-400 bg-red-50" : "border-gray-300"
                 }`}
                 placeholder="Phone number"
