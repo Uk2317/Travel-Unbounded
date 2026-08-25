@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -16,24 +16,13 @@ export default function Navbar() {
 
   const isActive = (href: string) => pathname === href;
 
-  const closeMenu = () => setMobileMenuOpen(false);
-
-  // Close mobile menu on Escape key (external system — keyboard)
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileMenuOpen(false);
-    };
-    document.addEventListener("keydown", handleEscape);
-    return () => document.removeEventListener("keydown", handleEscape);
-  }, []);
-
   return (
-    <nav className="bg-white shadow-md sticky top-0 z-50" aria-label="Main navigation">
+    <nav className="bg-white shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2" onClick={closeMenu} aria-label="Travel Unbounded — Home">
-            <span className="text-2xl" aria-hidden="true">🌍</span>
+          <Link href="/" className="flex items-center space-x-2">
+            <span className="text-2xl">🌍</span>
             <span className="text-xl font-bold text-emerald-700">
               Travel Unbounded
             </span>
@@ -45,8 +34,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                aria-current={isActive(link.href) ? "page" : undefined}
-                className={`text-sm font-medium transition-colors duration-200 pb-1 ${
+                className={`text-sm font-medium transition-colors duration-200 ${
                   isActive(link.href)
                     ? "text-emerald-600 border-b-2 border-emerald-600"
                     : "text-gray-700 hover:text-emerald-600"
@@ -57,7 +45,7 @@ export default function Navbar() {
             ))}
             <Link
               href="/contact"
-              className="bg-emerald-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700 transition-colors focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+              className="bg-emerald-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700 transition-colors"
             >
               Plan Your Trip
             </Link>
@@ -65,18 +53,16 @@ export default function Navbar() {
 
           {/* Mobile menu button */}
           <button
-            className="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100 focus:ring-2 focus:ring-emerald-500"
+            className="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-menu"
+            aria-label="Toggle menu"
           >
             {mobileMenuOpen ? (
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             ) : (
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             )}
@@ -86,29 +72,26 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div id="mobile-menu" className="md:hidden bg-white border-t" role="menu">
-          <div className="px-4 py-3 space-y-1">
+        <div className="md:hidden bg-white border-t">
+          <div className="px-4 py-3 space-y-2">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                role="menuitem"
-                aria-current={isActive(link.href) ? "page" : undefined}
                 className={`block px-3 py-2 rounded-md text-base font-medium ${
                   isActive(link.href)
                     ? "text-emerald-600 bg-emerald-50"
                     : "text-gray-700 hover:bg-gray-50"
                 }`}
-                onClick={closeMenu}
+                onClick={() => setMobileMenuOpen(false)}
               >
                 {link.label}
               </Link>
             ))}
             <Link
               href="/contact"
-              role="menuitem"
               className="block bg-emerald-600 text-white px-4 py-2 rounded-lg text-center font-medium hover:bg-emerald-700 mt-2"
-              onClick={closeMenu}
+              onClick={() => setMobileMenuOpen(false)}
             >
               Plan Your Trip
             </Link>
