@@ -2,22 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Enquiry from "@/lib/models/Enquiry";
 
-// ──────────────────────────────────────────────
-// Constants
-// ──────────────────────────────────────────────
 const ALLOWED_CATEGORIES: string[] = ["Standard", "Deluxe", "Luxury"];
 type HotelCategory = "Standard" | "Deluxe" | "Luxury";
 
-/** Simple rate-limit store keyed by IP. Resets every 15 minutes. */
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
-const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
-const RATE_LIMIT_MAX = 5; // max 5 submissions per window
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
 
-// ──────────────────────────────────────────────
-// Helpers
-// ──────────────────────────────────────────────
-
-/** Strip HTML tags and trim whitespace to prevent stored XSS. */
 function sanitize(input: string): string {
   return input.replace(/<[^>]*>/g, "").trim();
 }
@@ -33,10 +24,6 @@ interface EnquiryPayload {
   numberOfChildren?: unknown;
 }
 
-/**
- * Server-side validation — never trust client input.
- * Returns sanitised values on success so callers don't re-read raw input.
- */
 function validateEnquiry(data: EnquiryPayload): {
   valid: boolean;
   errors: string[];
@@ -53,7 +40,6 @@ function validateEnquiry(data: EnquiryPayload): {
 } {
   const errors: string[] = [];
 
-  // --- Full Name ---
   const fullName = typeof data.fullName === "string" ? sanitize(data.fullName) : "";
   if (fullName.length < 2) {
     errors.push("Full name is required and must be at least 2 characters.");
@@ -62,19 +48,16 @@ function validateEnquiry(data: EnquiryPayload): {
     errors.push("Full name must be 100 characters or fewer.");
   }
 
-  // --- Country Code ---
   const countryCode = typeof data.countryCode === "string" ? sanitize(data.countryCode) : "";
   if (!/^\+\d{1,4}$/.test(countryCode)) {
     errors.push("A valid country code is required (e.g. +91).");
   }
 
-  // --- Contact Number ---
   const contactNumber = typeof data.contactNumber === "string" ? sanitize(data.contactNumber) : "";
   if (!/^\d{6,15}$/.test(contactNumber)) {
     errors.push("A valid contact number (6–15 digits) is required.");
   }
 
-  // --- Email ---
   const email = typeof data.email === "string" ? sanitize(data.email).toLowerCase() : "";
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
@@ -84,7 +67,6 @@ function validateEnquiry(data: EnquiryPayload): {
     errors.push("Email address is too long.");
   }
 
-  // --- Date of Travel ---
   let dateOfTravel: Date | null = null;
   if (typeof data.dateOfTravel !== "string" || !data.dateOfTravel) {
     errors.push("Date of travel is required.");
@@ -98,7 +80,6 @@ function validateEnquiry(data: EnquiryPayload): {
       if (dateOfTravel <= today) {
         errors.push("Date of travel must be in the future.");
       }
-      // Sanity check — no more than 2 years ahead
       const maxDate = new Date();
       maxDate.setFullYear(maxDate.getFullYear() + 2);
       if (dateOfTravel > maxDate) {
@@ -107,7 +88,6 @@ function validateEnquiry(data: EnquiryPayload): {
     }
   }
 
-  // --- Number of People ---
   const numberOfPeople = typeof data.numberOfPeople === "number" ? data.numberOfPeople : NaN;
   if (!Number.isInteger(numberOfPeople) || numberOfPeople < 1) {
     errors.push("Number of people must be at least 1.");
@@ -116,13 +96,11 @@ function validateEnquiry(data: EnquiryPayload): {
     errors.push("For groups larger than 50, please contact us directly.");
   }
 
-  // --- Hotel Category ---
   const hotelCategory = typeof data.hotelCategory === "string" ? data.hotelCategory : "";
   if (!ALLOWED_CATEGORIES.includes(hotelCategory)) {
     errors.push(`Hotel category must be one of: ${ALLOWED_CATEGORIES.join(", ")}.`);
   }
 
-  // --- Number of Children ---
   const rawChildren = data.numberOfChildren ?? 0;
   const numberOfChildren = typeof rawChildren === "number" ? rawChildren : NaN;
   if (!Number.isInteger(numberOfChildren) || numberOfChildren < 0) {
@@ -152,10 +130,6 @@ function validateEnquiry(data: EnquiryPayload): {
   };
 }
 
-// ──────────────────────────────────────────────
-// Rate limiting
-// ──────────────────────────────────────────────
-
 function getClientIP(request: NextRequest): string {
   return (
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
@@ -181,13 +155,8 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
-// ──────────────────────────────────────────────
-// Route handlers
-// ──────────────────────────────────────────────
-
 export async function POST(request: NextRequest) {
   try {
-    // Rate limit
     const ip = getClientIP(request);
     if (isRateLimited(ip)) {
       return NextResponse.json(
@@ -199,7 +168,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Parse request body
     let body: EnquiryPayload;
     try {
       body = await request.json();
@@ -210,7 +178,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Server-side validation + sanitisation
     const { valid, errors, cleaned } = validateEnquiry(body);
     if (!valid || !cleaned) {
       return NextResponse.json(
@@ -219,7 +186,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Connect to database and persist
     await connectDB();
 
     const enquiry = await Enquiry.create({
@@ -243,7 +209,6 @@ export async function POST(request: NextRequest) {
       { status: 201 }
     );
   } catch (error) {
-    // Log full error server-side, but return a safe message to the client
     console.error("Enquiry POST error:", error instanceof Error ? error.message : error);
     return NextResponse.json(
       {
@@ -256,10 +221,6 @@ export async function POST(request: NextRequest) {
   }
 }
 
-/**
- * GET /api/enquiry — Bonus endpoint: returns recent enquiries.
- * In production this would be protected by authentication.
- */
 export async function GET() {
   try {
     await connectDB();

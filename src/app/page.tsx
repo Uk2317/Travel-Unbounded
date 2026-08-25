@@ -1,16 +1,3 @@
-/**
- * Home Page (app/page.tsx)
- *
- * Landing page for Travel Unbounded. Contains:
- * 1. Hero section — gradient background, headline, dual CTA buttons
- * 2. Stats bar — destinations, travellers, offices, support hours
- * 3. India destinations grid (5 cards)
- * 4. International destinations grid (5 cards)
- * 5. Bottom CTA section linking to the contact page
- *
- * This is a server component — destination data is imported directly
- * at build time and rendered to static HTML.
- */
 import Link from "next/link";
 import { indiaDestinations, internationalDestinations } from "@/data/destinations";
 import DestinationSection from "@/components/DestinationSection";

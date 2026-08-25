@@ -1,15 +1,3 @@
-/**
- * Root Layout (app/layout.tsx)
- *
- * Wraps every page with:
- * - Global font (Inter via next/font with display:swap)
- * - Default SEO metadata and OpenGraph tags
- * - Skip-to-content link for keyboard/screen-reader accessibility
- * - Navbar at the top, Footer at the bottom
- * - Main content area with id="main-content" for skip-link targeting
- *
- * This layout is shared by all routes in the app.
- */
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";

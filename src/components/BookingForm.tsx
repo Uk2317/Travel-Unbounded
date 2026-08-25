@@ -1,22 +1,7 @@
-/**
- * BookingForm.tsx
- *
- * Travel enquiry form — the most critical component in the application.
- *
- * Responsibilities:
- * - Collect traveller details (name, phone, email, dates, preferences)
- * - Client-side validation with real-time inline error messages
- * - POST to /api/enquiry with loading spinner and double-submit prevention
- * - Display success or error banners (never uses alert())
- * - Full ARIA support: aria-required, aria-invalid, aria-describedby, role="alert"
- *
- * Flow: User fills form → validateForm() → fetch("/api/enquiry") → show result
- */
 "use client";
 
 import { useState, FormEvent, useCallback } from "react";
 
-/** Shape of the form's local state — all values stored as strings until submission. */
 interface FormData {
   fullName: string;
   countryCode: string;
@@ -54,7 +39,6 @@ const initialFormData: FormData = {
   numberOfChildren: "0",
 };
 
-/** Renders a field-level error message with proper ARIA attributes. */
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
@@ -78,7 +62,6 @@ export default function BookingForm() {
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
       const { name, value } = e.target;
       setFormData((prev) => ({ ...prev, [name]: value }));
-      // Clear field-level error when user starts editing
       if (errors[name]) {
         setErrors((prev) => {
           const next = { ...prev };
@@ -86,7 +69,6 @@ export default function BookingForm() {
           return next;
         });
       }
-      // Dismiss success/error banner when user starts editing again
       if (submitStatus !== "idle") {
         setSubmitStatus("idle");
         setSubmitMessage("");
@@ -98,28 +80,24 @@ export default function BookingForm() {
   const validateForm = (): FormErrors => {
     const newErrors: FormErrors = {};
 
-    // Full Name
     if (!formData.fullName.trim()) {
       newErrors.fullName = "Full name is required";
     } else if (formData.fullName.trim().length < 2) {
       newErrors.fullName = "Name must be at least 2 characters";
     }
 
-    // Contact Number
     if (!formData.contactNumber.trim()) {
       newErrors.contactNumber = "Contact number is required";
     } else if (!/^\d{6,15}$/.test(formData.contactNumber.trim())) {
       newErrors.contactNumber = "Please enter a valid phone number (6–15 digits)";
     }
 
-    // Email
     if (!formData.email.trim()) {
       newErrors.email = "Email is required";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = "Please enter a valid email address";
     }
 
-    // Date of Travel
     if (!formData.dateOfTravel) {
       newErrors.dateOfTravel = "Date of travel is required";
     } else {
@@ -131,19 +109,16 @@ export default function BookingForm() {
       }
     }
 
-    // Number of People
     const people = parseInt(formData.numberOfPeople);
     if (isNaN(people) || people < 1) {
       newErrors.numberOfPeople = "At least 1 person is required";
     }
 
-    // Number of Children
     const children = parseInt(formData.numberOfChildren);
     if (isNaN(children) || children < 0) {
       newErrors.numberOfChildren = "Children count cannot be negative";
     }
 
-    // Hotel Category
     if (!["Standard", "Deluxe", "Luxury"].includes(formData.hotelCategory)) {
       newErrors.hotelCategory = "Please select a valid hotel category";
     }
@@ -154,14 +129,11 @@ export default function BookingForm() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
-    // Prevent double-submit
     if (isSubmitting) return;
 
-    // Client-side validation
     const formErrors = validateForm();
     if (Object.keys(formErrors).length > 0) {
       setErrors(formErrors);
-      // Focus the first field with an error for accessibility
       const firstErrorField = Object.keys(formErrors)[0];
       const el = document.getElementById(firstErrorField);
       el?.focus();
@@ -198,7 +170,6 @@ export default function BookingForm() {
         setFormData(initialFormData);
       } else {
         setSubmitStatus("error");
-        // Surface server-side field errors if available
         if (data.errors && Array.isArray(data.errors)) {
           setSubmitMessage(data.errors.join(" "));
         } else {
@@ -217,7 +188,6 @@ export default function BookingForm() {
     }
   };
 
-  // Today's date in YYYY-MM-DD format for min attribute
   const today = new Date().toISOString().split("T")[0];
 
   return (

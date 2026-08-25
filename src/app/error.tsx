@@ -1,12 +1,3 @@
-/**
- * error.tsx — Global Error Boundary (App Router)
- *
- * Catches runtime errors in any child component and displays a
- * user-friendly fallback UI with a "Try Again" button that calls
- * Next.js's reset() to re-render the route.
- *
- * Must be a client component ("use client") per Next.js requirements.
- */
 "use client";
 
 export default function Error({

@@ -1,16 +1,3 @@
-/**
- * mongodb.ts
- *
- * MongoDB connection helper with connection caching.
- *
- * In development, Next.js hot-reloads can create a new connection on every
- * file change, quickly exhausting the Atlas free-tier connection limit.
- * This module caches the connection on the global object so it survives
- * hot-reloads while still creating fresh connections in production.
- *
- * Usage:  await connectDB();
- * Requires: MONGODB_URI environment variable
- */
 import mongoose from "mongoose";
 
 const MONGODB_URI = process.env.MONGODB_URI || "";
@@ -29,12 +16,6 @@ if (!global.mongooseCache) {
   global.mongooseCache = cached;
 }
 
-/**
- * Establishes a connection to MongoDB, reusing existing connections
- * in development to avoid exhausting the connection pool.
- *
- * Requires MONGODB_URI environment variable to be set.
- */
 export async function connectDB(): Promise<typeof mongoose> {
   if (!MONGODB_URI) {
     throw new Error(

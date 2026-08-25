@@ -1,9 +1,3 @@
-/**
- * not-found.tsx — Custom 404 Page
- *
- * Displayed when a user navigates to a route that doesn't exist.
- * Provides clear messaging and links back to Home and Contact pages.
- */
 import Link from "next/link";
 
 export default function NotFound() {

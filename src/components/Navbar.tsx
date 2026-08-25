@@ -1,38 +1,25 @@
-/**
- * Navbar.tsx
- *
- * Responsive navigation bar used across all pages.
- * - Desktop: horizontal links + "Plan Your Trip" CTA button
- * - Mobile (< md breakpoint): hamburger toggle that reveals a dropdown menu
- *
- * Marked as a client component because it manages open/close state
- * for the mobile menu and reads the current route via usePathname().
- */
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-/** Navigation link definitions — single source of truth for nav items. */
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
-
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  /** Returns true when the given href matches the current route. */
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
+  ];
+
   const isActive = (href: string) => pathname === href;
 
   return (
     <nav className="bg-white shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          {/* Logo — links back to home */}
           <Link href="/" className="flex items-center space-x-2">
             <span className="text-2xl">🌍</span>
             <span className="text-xl font-bold text-emerald-700">
@@ -40,7 +27,6 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop links — hidden below md breakpoint */}
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
               <Link
@@ -63,7 +49,6 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile hamburger button — visible below md breakpoint */}
           <button
             className="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -82,7 +67,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile dropdown — rendered only when open */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-white border-t">
           <div className="px-4 py-3 space-y-2">

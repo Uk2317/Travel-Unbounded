@@ -1,13 +1,3 @@
-/**
- * DestinationCard.tsx
- *
- * Reusable card component that renders a single travel destination.
- * Displays an optimised image, destination name, short description,
- * INR-formatted starting price, and an "Enquire" CTA linking to the
- * contact page.
- *
- * Used by DestinationSection to render grids of destinations.
- */
 import Image from "next/image";
 import Link from "next/link";
 import { Destination } from "@/data/destinations";
@@ -17,7 +7,6 @@ interface DestinationCardProps {
 }
 
 export default function DestinationCard({ destination }: DestinationCardProps) {
-  // Format price in Indian Rupee locale (e.g. ₹1,50,000)
   const formattedPrice = new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
@@ -26,7 +15,6 @@ export default function DestinationCard({ destination }: DestinationCardProps) {
 
   return (
     <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
-      {/* Destination image with country badge overlay */}
       <div className="relative h-56 w-full">
         <Image
           src={destination.image}
@@ -42,7 +30,6 @@ export default function DestinationCard({ destination }: DestinationCardProps) {
         </div>
       </div>
 
-      {/* Card body: name, description, price, and CTA */}
       <div className="p-5 flex flex-col flex-1">
         <h3 className="text-xl font-bold text-gray-900 mb-2">
           {destination.name}

@@ -1,18 +1,6 @@
-/**
- * Contact / Enquiry Page (app/contact/page.tsx)
- *
- * Contains the BookingForm component where users submit travel enquiries.
- * Layout:
- * 1. Hero banner with instructions
- * 2. BookingForm — full enquiry form with validation (client component)
- * 3. Contact info cards — phone, email, visit us
- *
- * Form submissions are POSTed to /api/enquiry and persisted in MongoDB.
- */
 import type { Metadata } from "next";
 import BookingForm from "@/components/BookingForm";
 
-/** Page-level SEO metadata. */
 export const metadata: Metadata = {
   title: "Plan Your Trip",
   description:

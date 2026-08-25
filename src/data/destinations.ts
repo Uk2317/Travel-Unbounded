@@ -1,17 +1,3 @@
-/**
- * destinations.ts
- *
- * Static destination data for the travel website.
- * This data is hardcoded per the assignment requirements — no database
- * needed for destination/pricing information.
- *
- * Each destination includes: id, name, country, Unsplash image URL,
- * short description, starting price (INR), and category (india/international).
- *
- * Exported as filtered arrays for easy consumption by page components.
- */
-
-/** Type definition for a single travel destination. */
 export interface Destination {
   id: string;
   name: string;
@@ -23,7 +9,6 @@ export interface Destination {
 }
 
 const destinations: Destination[] = [
-  // India Destinations
   {
     id: "kerala",
     name: "Kerala",
@@ -69,7 +54,6 @@ const destinations: Destination[] = [
     price: 18000,
     category: "india",
   },
-  // International Destinations
   {
     id: "kenya",
     name: "Kenya",
