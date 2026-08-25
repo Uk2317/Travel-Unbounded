@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent, useCallback } from "react";
+import Toast from "./Toast";
 
 interface FormData {
   fullName: string;
@@ -57,6 +58,7 @@ export default function BookingForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [submitMessage, setSubmitMessage] = useState("");
+  const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
 
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -167,6 +169,7 @@ export default function BookingForm() {
         setSubmitMessage(
           data.message || "Thank you! Our travel expert will contact you within 24 hours."
         );
+        setToast({ message: data.message || "Enquiry submitted successfully!", type: "success" });
         setFormData(initialFormData);
       } else {
         setSubmitStatus("error");
@@ -192,6 +195,9 @@ export default function BookingForm() {
 
   return (
     <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      {toast && (
+        <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />
+      )}
       {/* Success Banner */}
       {submitStatus === "success" && (
         <div
