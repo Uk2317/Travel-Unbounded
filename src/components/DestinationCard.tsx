@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { Destination } from "@/data/destinations";
 import { ArrowRightIcon } from "./icons";
 
@@ -11,9 +10,7 @@ interface DestinationCardProps {
   index?: number;
 }
 
-export default function DestinationCard({ destination }: DestinationCardProps) {
-  const [imageLoaded, setImageLoaded] = useState(false);
-
+export default function DestinationCard({ destination, index = 0 }: DestinationCardProps) {
   const formattedPrice = new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
@@ -21,22 +18,14 @@ export default function DestinationCard({ destination }: DestinationCardProps) {
   }).format(destination.price);
 
   return (
-    <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl active:shadow-lg transition-all duration-300 flex flex-col group [-webkit-tap-highlight-color:transparent] hover:-translate-y-1 active:translate-y-0">
-      <div className="relative h-56 w-full overflow-hidden bg-gray-100">
-        {!imageLoaded && (
-          <div className="absolute inset-0 skeleton" />
-        )}
+    <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl active:shadow-lg transition-all duration-300 flex flex-col group [-webkit-tap-highlight-color:transparent] hover:-translate-y-1 active:translate-y-0 reveal-hidden" style={{ transitionDelay: `${index * 80}ms` }}>
+      <div className="relative h-56 w-full overflow-hidden">
         <Image
           src={destination.image}
           alt={destination.name}
           fill
-          className={`object-cover transition-all duration-700 group-hover:scale-110 ${
-            imageLoaded ? "opacity-100" : "opacity-0"
-          }`}
+          className="object-cover transition-all duration-700 group-hover:scale-110"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          onLoad={() => setImageLoaded(true)}
-          placeholder="blur"
-          blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZTVlN2ViIi8+PC9zdmc+"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full">

@@ -4,28 +4,31 @@ import { useEffect, useRef, useState } from "react";
 
 export function useScrollReveal(threshold = 0.1) {
   const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) {
-      setIsVisible(true);
-      return;
-    }
+    if (!el) return;
+
+    const targets = el.querySelectorAll(".reveal-hidden");
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(el);
-        }
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const items = entry.target.querySelectorAll(".reveal-hidden");
+            items.forEach((item) => item.classList.add("reveal-visible"));
+            observer.unobserve(entry.target);
+          }
+        });
       },
       { threshold, rootMargin: "0px 0px -50px 0px" }
     );
 
     observer.observe(el);
 
-    const fallback = setTimeout(() => setIsVisible(true), 800);
+    const fallback = setTimeout(() => {
+      targets.forEach((item) => item.classList.add("reveal-visible"));
+    }, 1200);
 
     return () => {
       observer.disconnect();
@@ -33,7 +36,7 @@ export function useScrollReveal(threshold = 0.1) {
     };
   }, [threshold]);
 
-  return { ref, isVisible };
+  return { ref, isVisible: true };
 }
 
 export function useCountUp(end: number, duration = 2000, start = 0) {

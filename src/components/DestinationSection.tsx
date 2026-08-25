@@ -30,15 +30,7 @@ export default function DestinationSection({
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {destinations.map((destination, i) => (
-            <div
-              key={destination.id}
-              className={`transition-all duration-500 ease-out ${
-                isVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
-              }`}
-              style={{ transitionDelay: `${i * 100}ms` }}
-            >
+            <div key={destination.id} className="reveal-hidden" style={{ transitionDelay: `${i * 100}ms` }}>
               <DestinationCard destination={destination} index={i} />
             </div>
           ))}
